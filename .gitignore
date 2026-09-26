@@ -1,0 +1,11 @@
+# raw backups and reports from the car - keep private
+*.bak
+*.tar
+cmu-collect-*/
+wcp-backup/
+
+# firmware packages
+*.up
+
+# release build output
+dist/

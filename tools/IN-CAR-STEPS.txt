@@ -1,0 +1,50 @@
+================================================================================
+ MAZDA CONNECT - NATIVE WIRELESS CARPLAY - IN-CAR STEPS
+================================================================================
+Park, engine running. USB stick + USB keyboard in the two ports (no hub).
+Do not plug the iPhone in by cable. Stick shown as sda1 - use what `ls /tmp/mnt`
+shows. The terminal cannot type _ or | and Ctrl+C does not stop a command.
+
+OPEN THE TERMINAL
+  USB as audio source -> play tracks -> tap "^" -> "Open terminal" -> ~20 s.
+  (Do not tap "Set UI region: EU".)
+      id                  -> must show uid=0
+      ls /tmp/mnt         -> find sda1
+
+1. BACKUP (read-only, several minutes)
+      sh /tmp/mnt/sda1/cmu-collect.sh --full-backup
+   Needs: "verified: archive lists cleanly" and "exit code: 1".
+
+2. KNOW YOUR RECOVERY
+   Engine off, door open/close, lock, wait ~10 min, start -> Mazda logo.
+
+3. ONE TRIAL BOOT
+      sh /tmp/mnt/sda1/wcp-enable.sh /tmp/mnt/sda1          (dry run)
+      sh /tmp/mnt/sda1/wcp-enable.sh /tmp/mnt/sda1 --yes
+   Needs: "DONE" and "Trial boots armed: 1". Any "!!" -> stop, no reboot.
+      sync
+      reboot
+
+4. PAIR (on the iPhone)
+   CarPlay: forget car. Bluetooth: forget car. Re-pair from the car.
+   Accept "Use Wireless CarPlay?".
+
+5. SAFETY-NET CHECK
+      reboot                -> must come back WIRED; test CarPlay by cable.
+
+6. KEEP IT
+      sh /tmp/mnt/sda1/wcp-enable.sh /tmp/mnt/sda1 --yes --permanent
+      sync
+      reboot
+
+UNDO (and before any dealer software update)
+      sh /tmp/mnt/sda1/wcp-rollback.sh
+
+BLACK SCREEN AFTER A TRIAL REBOOT
+   Wait 5 min, then do step 2. The next boot is wired by itself.
+
+NEVER: AIO tweaks on v74. --permanent before a trial has worked.
+================================================================================
+ mzd-wireless-carplay v1.0.0 - (c) 2026 Dang Khoa (dangkhoa116) - MIT
+ github.com/dangkhoa116/mzd-wireless-carplay
+================================================================================

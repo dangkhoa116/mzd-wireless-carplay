@@ -113,6 +113,8 @@ Do this before any dealer software update. Keep the USB stick and the
 
 | Symptom | What to do |
 | --- | --- |
+| "No Playable Files" on the USB source | The root kit is missing: copy `css`, `js`, `mp3` and `dev.html` from mzd-connect-1-root to the root of the stick. |
+| USB plays but no **^** menu appears | The root kit is in a subfolder - move `css`, `js`, `mp3`, `dev.html` to the root. |
 | Black screen after the trial reboot | Wait 5 min, then force a real reboot (step 4). Next boot is wired. |
 | `No writable USB directory found` | `mount -o remount,rw /tmp/mnt/sda1`, then run it again with the path. |
 | `can't open '/tmp/mnt/sda1wcp-enable.sh'` | A `/` is missing after `sda1`. |

@@ -102,6 +102,8 @@ Chạy lệnh này **trước khi đại lý cập nhật phần mềm**. Giữ 
 
 | Hiện tượng | Cách xử lý |
 | --- | --- |
+| "No Playable Files" khi chọn nguồn USB | Thiếu bộ root: chép `css`, `js`, `mp3`, `dev.html` từ mzd-connect-1-root vào gốc USB. |
+| USB phát nhạc nhưng không hiện menu **^** | Bộ root nằm trong thư mục con - chuyển `css`, `js`, `mp3`, `dev.html` ra gốc USB. |
 | Màn hình đen sau khi reboot thử | Chờ 5 phút, rồi khởi động lại thật (bước 4). Lần sau tự về có dây. |
 | `No writable USB directory found` | `mount -o remount,rw /tmp/mnt/sda1` rồi chạy lại, có ghi đường dẫn. |
 | `can't open '/tmp/mnt/sda1wcp-enable.sh'` | Thiếu dấu `/` sau `sda1`. |

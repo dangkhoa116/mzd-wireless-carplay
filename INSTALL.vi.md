@@ -35,7 +35,7 @@ rồi chép sang. Sau bước này không cần internet nữa — xe không bao
    ```
    USB (ví dụ D:\)
    ├── css\                ← bộ root
-   ├── js\                 ← bộ root (jsun.js)
+   ├── js\                 ← bộ root (js\run.js)
    ├── mp3\                ← bộ root (a.mp3 ... d.mp3)
    ├── dev.html            ← bộ root
    ├── wcp-enable.sh       ← bộ kit này

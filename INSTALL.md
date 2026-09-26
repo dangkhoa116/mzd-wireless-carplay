@@ -36,7 +36,7 @@ this step — the car never goes online.
    ```
    USB stick (for example D:\)
    ├── css\                ← root kit
-   ├── js\                 ← root kit (jsun.js)
+   ├── js\                 ← root kit (js\run.js)
    ├── mp3\                ← root kit (a.mp3 ... d.mp3)
    ├── dev.html            ← root kit
    ├── wcp-enable.sh       ← this kit

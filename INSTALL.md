@@ -6,18 +6,62 @@ this while driving.**
 
 ## 1. Prepare the USB stick (at home)
 
-1. Format the stick **FAT32**. Windows won't offer FAT32 above 32 GB — use
+You need **two downloads**, and both go on the stick:
+
+| Download | From | Why |
+| --- | --- | --- |
+| This kit | `mzd-wireless-carplay-v1.0.0.zip` on the [Releases](https://github.com/dangkhoa116/mzd-wireless-carplay/releases) page | the scripts that switch on wireless CarPlay |
+| The root kit | [mzd-evo/mzd-connect-1-root](https://github.com/mzd-evo/mzd-connect-1-root) → green **Code** button → **Download ZIP** | the MP3s that open the root terminal in the car |
+
+The root kit is a separate project with no license, so it can't be bundled
+here — download it from its own page.
+
+**No internet on the computer you'll use?** Download both ZIPs on any other
+computer or phone first, and copy them over. Nothing needs internet after
+this step — the car never goes online.
+
+### Steps
+
+1. **Format the stick FAT32.** Windows won't offer FAT32 above 32 GB — use
    [Rufus](https://rufus.ie): Boot selection **Non bootable**, File system
-   **Large FAT32**. Delete the `autorun.inf` / `autorun.ico` Rufus leaves.
-2. Unzip the release kit to the **root** of the stick (files directly on `D:\`,
-   not in a subfolder).
-3. Download [mzd-evo/mzd-connect-1-root](https://github.com/mzd-evo/mzd-connect-1-root)
-   (green **Code** → **Download ZIP**) and copy its `css`, `js`, `mp3` folders and
-   `dev.html` to the **root** of the stick too. The MP3s load `js/run.js` from a
-   fixed path, so they must not be in a subfolder.
-4. Don't open-and-save the `.sh` files in Notepad (Windows line endings break
-   them; the installer refuses a damaged file).
-5. Eject safely.
+   **Large FAT32**, then **START**. Afterwards delete the `autorun.inf` and
+   `autorun.ico` Rufus leaves on the stick.
+2. **Unzip this kit** and copy its files to the **root** of the stick.
+3. **Unzip the root kit.** It unzips to a folder called
+   `mzd-connect-1-root-main`. Open that folder and copy `css`, `js`, `mp3`
+   and `dev.html` to the **root** of the stick — not the folder itself.
+4. **Check the layout.** The stick must look like this, with nothing inside
+   an extra folder:
+
+   ```
+   USB stick (for example D:\)
+   ├── css\                ← root kit
+   ├── js\                 ← root kit (jsun.js)
+   ├── mp3\                ← root kit (a.mp3 ... d.mp3)
+   ├── dev.html            ← root kit
+   ├── wcp-enable.sh       ← this kit
+   ├── wcp-gate.sh
+   ├── wcp-rollback.sh
+   ├── cmu-collect.sh
+   ├── IN-CAR-STEPS.txt
+   ├── INSTALL.txt
+   ├── INSTALL-VI.txt
+   ├── CREDITS.txt
+   └── DISCLAIMER.txt
+   ```
+
+   Why it matters: the root kit's MP3s load `js/run.js` from a fixed path at
+   the top of the stick, and the commands in this guide expect the scripts
+   there too.
+5. **Don't open and save the `.sh` files in Notepad** — Windows line endings
+   break them (the installer refuses a damaged file).
+6. **Eject safely** before unplugging.
+
+The two most common mistakes, and what the car shows:
+
+- Only this kit on the stick → **"No Playable Files"**
+- Files left inside `mzd-connect-1-root-main\` or `mzd-wireless-carplay-v1.0.0\`
+  → music plays but no **^** menu, or `can't open` in the terminal
 
 ## 2. Get a root terminal (in the car)
 

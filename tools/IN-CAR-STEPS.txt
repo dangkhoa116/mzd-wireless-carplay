@@ -5,6 +5,11 @@ Park, engine running. USB stick + USB keyboard in the two ports (no hub).
 Do not plug the iPhone in by cable. Stick shown as sda1 - use what `ls /tmp/mnt`
 shows. The terminal cannot type _ or | and Ctrl+C does not stop a command.
 
+THE STICK (FAT32) needs BOTH, at the top level, not in folders:
+  root kit:  css\  js\  mp3\  dev.html     (github.com/mzd-evo/mzd-connect-1-root)
+  this kit:  wcp-*.sh  cmu-collect.sh  *.txt
+  "No Playable Files" in the car = the root kit is missing.
+
 OPEN THE TERMINAL
   USB as audio source -> play tracks -> tap "^" -> "Open terminal" -> ~20 s.
   (Do not tap "Set UI region: EU".)

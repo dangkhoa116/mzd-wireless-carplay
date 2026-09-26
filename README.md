@@ -33,13 +33,19 @@ Full explanation: [`docs/how-it-works.md`](docs/how-it-works.md).
   (tested: 74.00.331 — the script checks this for you)
 - A USB stick formatted **FAT32** (Windows: use Rufus → "Large FAT32" for sticks over 32 GB)
 - A **USB keyboard** (a USB mouse helps if the touchscreen doesn't respond in the diagnostic menu)
-- The root payload **[mzd-evo/mzd-connect-1-root](https://github.com/mzd-evo/mzd-connect-1-root)** —
-  download it yourself from GitHub; it is not included here. **Terminal only — do not install AIO tweaks on v74.**
+- The root kit **[mzd-evo/mzd-connect-1-root](https://github.com/mzd-evo/mzd-connect-1-root)**
+  (green **Code** button → **Download ZIP**). It's a separate project with no
+  license, so it isn't bundled here — its `css`, `js`, `mp3` and `dev.html` go
+  on the stick next to this kit. **Terminal only — do not install AIO tweaks on v74.**
 - An iPhone
 
 ## Install
 
 Step by step: **[INSTALL.md](INSTALL.md)** (English) · **[INSTALL.vi.md](INSTALL.vi.md)** (Tiếng Việt).
+
+**The USB stick needs both downloads** — this kit and the root kit — all at
+the top level of the stick. INSTALL.md step 1 shows the exact layout, and how
+to do it on a computer without internet.
 
 The short version, at the head unit's root terminal:
 

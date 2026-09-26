@@ -8,15 +8,57 @@ có dây. Không cần dongle, không thay phần cứng, không nạp firmware.
 
 ## 1. Chuẩn bị USB (ở nhà)
 
-1. Format USB **FAT32**. USB lớn hơn 32 GB: dùng [Rufus](https://rufus.ie),
-   Boot selection **Non bootable**, File system **Large FAT32**. Xoá
-   `autorun.inf` / `autorun.ico` Rufus tạo ra.
-2. Giải nén bộ kit vào **gốc** USB (file nằm ngay `D:\`, không trong thư mục con).
-3. Tải [mzd-evo/mzd-connect-1-root](https://github.com/mzd-evo/mzd-connect-1-root)
-   (nút **Code** → **Download ZIP**), chép `css`, `js`, `mp3`, `dev.html` vào
-   **gốc** USB.
-4. Không mở rồi lưu file `.sh` bằng Notepad.
-5. Eject an toàn.
+Cần **hai file tải về**, cả hai đều chép vào USB:
+
+| Tải gì | Ở đâu | Để làm gì |
+| --- | --- | --- |
+| Bộ kit này | `mzd-wireless-carplay-v1.0.0.zip` ở trang [Releases](https://github.com/dangkhoa116/mzd-wireless-carplay/releases) | các script bật CarPlay không dây |
+| Bộ root | [mzd-evo/mzd-connect-1-root](https://github.com/mzd-evo/mzd-connect-1-root) → nút xanh **Code** → **Download ZIP** | các file MP3 mở terminal root trong xe |
+
+Bộ root là dự án riêng, không có giấy phép, nên không được đóng gói kèm ở đây
+— hãy tải từ trang của nó.
+
+**Máy tính không có internet?** Tải hai file ZIP bằng máy khác hoặc điện thoại
+rồi chép sang. Sau bước này không cần internet nữa — xe không bao giờ kết nối mạng.
+
+### Các bước
+
+1. **Format USB FAT32.** USB lớn hơn 32 GB: dùng [Rufus](https://rufus.ie),
+   Boot selection **Non bootable**, File system **Large FAT32**, bấm **START**.
+   Sau đó xoá `autorun.inf` và `autorun.ico` Rufus tạo ra.
+2. **Giải nén bộ kit này**, chép các file vào **gốc** USB.
+3. **Giải nén bộ root.** Nó giải nén ra thư mục `mzd-connect-1-root-main`.
+   Mở thư mục đó, chép `css`, `js`, `mp3` và `dev.html` vào **gốc** USB —
+   không chép cả thư mục.
+4. **Kiểm tra.** USB phải như sau, không có gì nằm trong thư mục phụ:
+
+   ```
+   USB (ví dụ D:\)
+   ├── css\                ← bộ root
+   ├── js\                 ← bộ root (jsun.js)
+   ├── mp3\                ← bộ root (a.mp3 ... d.mp3)
+   ├── dev.html            ← bộ root
+   ├── wcp-enable.sh       ← bộ kit này
+   ├── wcp-gate.sh
+   ├── wcp-rollback.sh
+   ├── cmu-collect.sh
+   ├── IN-CAR-STEPS.txt
+   ├── INSTALL.txt
+   ├── INSTALL-VI.txt
+   ├── CREDITS.txt
+   └── DISCLAIMER.txt
+   ```
+
+   Lý do: các file MP3 gọi `js/run.js` theo đường dẫn cố định ở gốc USB, và
+   các lệnh trong hướng dẫn cũng tìm script ở gốc USB.
+5. **Không mở rồi lưu file `.sh` bằng Notepad.**
+6. **Eject an toàn** trước khi rút.
+
+Hai lỗi hay gặp nhất:
+
+- Chỉ có bộ kit này → xe báo **"No Playable Files"**
+- File còn nằm trong `mzd-connect-1-root-main\` hoặc `mzd-wireless-carplay-v1.0.0\`
+  → phát nhạc nhưng không hiện menu **^**, hoặc terminal báo `can't open`
 
 ## 2. Vào terminal root (trong xe)
 

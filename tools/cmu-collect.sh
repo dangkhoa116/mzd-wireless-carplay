@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Part of mzd-wireless-carplay v1.0.0
+# Part of mzd-wireless-carplay v1.0.1
 #   https://github.com/dangkhoa116/mzd-wireless-carplay
 # Copyright (c) 2026 Dang Khoa (dangkhoa116). MIT License - see LICENSE.
 # SPDX-License-Identifier: MIT
@@ -70,7 +70,9 @@ if [ -n "$USB" ]; then
     usb_writable "$USB" || USB_RO="$USB"
     [ -n "$USB_RO" ] && USB=""
 else
-    for cand in /tmp/mnt/sd* /mnt/sd* /media/sd*; do
+    # Only real USB sticks (sda1, sdb1, ...), never the navigation SD card
+    # (/tmp/mnt/sd_nav), which a plain sd* pattern would try first.
+    for cand in /tmp/mnt/sd[a-z][0-9]* /mnt/sd[a-z][0-9]* /media/sd[a-z][0-9]*; do
         [ -d "$cand" ] || continue
         if usb_writable "$cand"; then
             USB="$cand"
@@ -95,7 +97,7 @@ LOG="$OUT/00-run.log"
 say() { echo "$@"; echo "$@" >> "$LOG"; }
 
 say "cmu-collect.sh v$VERSION"
-say "mzd-wireless-carplay v1.0.0 - Dang Khoa (dangkhoa116) - github.com/dangkhoa116/mzd-wireless-carplay"
+say "mzd-wireless-carplay v1.0.1 - Dang Khoa (dangkhoa116) - github.com/dangkhoa116/mzd-wireless-carplay"
 say "output: $OUT"
 say ""
 

@@ -12,7 +12,7 @@ Cần **hai file tải về**, cả hai đều chép vào USB:
 
 | Tải gì | Ở đâu | Để làm gì |
 | --- | --- | --- |
-| Bộ kit này | `mzd-wireless-carplay-v1.0.0.zip` ở trang [Releases](https://github.com/dangkhoa116/mzd-wireless-carplay/releases) | các script bật CarPlay không dây |
+| Bộ kit này | `mzd-wireless-carplay-v1.0.1.zip` ở trang [Releases](https://github.com/dangkhoa116/mzd-wireless-carplay/releases) | các script bật CarPlay không dây |
 | Bộ root | [mzd-evo/mzd-connect-1-root](https://github.com/mzd-evo/mzd-connect-1-root) → nút xanh **Code** → **Download ZIP** | các file MP3 mở terminal root trong xe |
 
 Bộ root là dự án riêng, không có giấy phép, nên không được đóng gói kèm ở đây
@@ -57,7 +57,7 @@ rồi chép sang. Sau bước này không cần internet nữa — xe không bao
 Hai lỗi hay gặp nhất:
 
 - Chỉ có bộ kit này → xe báo **"No Playable Files"**
-- File còn nằm trong `mzd-connect-1-root-main\` hoặc `mzd-wireless-carplay-v1.0.0\`
+- File còn nằm trong `mzd-connect-1-root-main\` hoặc `mzd-wireless-carplay-v1.0.1\`
   → phát nhạc nhưng không hiện menu **^**, hoặc terminal báo `can't open`
 
 ## 2. Vào terminal root (trong xe)
@@ -149,6 +149,7 @@ Chạy lệnh này **trước khi đại lý cập nhật phần mềm**. Giữ 
 | Màn hình đen sau khi reboot thử | Chờ 5 phút, rồi khởi động lại thật (bước 4). Lần sau tự về có dây. |
 | `No writable USB directory found` | `mount -o remount,rw /tmp/mnt/sda1` rồi chạy lại, có ghi đường dẫn. |
 | `can't open '/tmp/mnt/sda1wcp-enable.sh'` | Thiếu dấu `/` sau `sda1`. |
+| `can't open '/tmp/mnt/sda1/...'` | USB không phải `sda1`. Gõ `ls /tmp/mnt` rồi dùng `sdb1` (hoặc `sd…1` khác) nó hiện ra, ở cả hai chỗ trong lệnh. `sd_nav` là thẻ bản đồ dẫn đường, không phải USB. |
 | `currently returns: 2` | Máy đã là phần cứng không dây sẵn, không cần làm gì. |
 | Có dòng `!!` | Script đã tự hoàn tác. Không reboot, đọc thông báo. |
 
@@ -156,4 +157,4 @@ Chạy lệnh này **trước khi đại lý cập nhật phần mềm**. Giữ 
 
 ---
 
-mzd-wireless-carplay v1.0.0 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay
+mzd-wireless-carplay v1.0.1 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay

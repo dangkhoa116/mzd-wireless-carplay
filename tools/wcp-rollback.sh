@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Part of mzd-wireless-carplay v1.0.0
+# Part of mzd-wireless-carplay v1.0.1
 #   https://github.com/dangkhoa116/mzd-wireless-carplay
 # Copyright (c) 2026 Dang Khoa (dangkhoa116). MIT License - see LICENSE.
 # SPDX-License-Identifier: MIT
@@ -52,7 +52,7 @@ for a in "$@"; do
 done
 
 echo "=== wcp-rollback ==="
-echo "mzd-wireless-carplay v1.0.0 - Dang Khoa (dangkhoa116) - github.com/dangkhoa116/mzd-wireless-carplay"
+echo "mzd-wireless-carplay v1.0.1 - Dang Khoa (dangkhoa116) - github.com/dangkhoa116/mzd-wireless-carplay"
 
 # --- 1. The primary cure: remove the trial marker (no rootfs write needed) ---
 if [ -f "$MARKER" ]; then

@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.0.1: never write to the navigation SD card
+
+- `wcp-enable.sh` and `cmu-collect.sh`: when no stick path is given, the
+  automatic stick search matched the navigation SD card (`/tmp/mnt/sd_nav`)
+  before the USB stick. On a car with a map card, the backup copy
+  (`wcp-enable.sh`) or the full backup of about 345 MB (`cmu-collect.sh
+  --full-backup`) could go to the map card. The search now only matches USB
+  sticks (`sda1`, `sdb1`, ...). Cars without a map card are not affected.
+  Giving the stick path, as the guides do, was always safe.
+
 ## v1.0.0 — first release
 
 Native wireless CarPlay on a wired-only Mazda Connect unit, confirmed working on
@@ -18,4 +28,4 @@ music, GPS and phone calls.
 
 ---
 
-mzd-wireless-carplay v1.0.0 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay
+mzd-wireless-carplay v1.0.1 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay

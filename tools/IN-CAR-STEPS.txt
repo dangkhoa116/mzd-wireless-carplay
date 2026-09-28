@@ -50,6 +50,6 @@ BLACK SCREEN AFTER A TRIAL REBOOT
 
 NEVER: AIO tweaks on v74. --permanent before a trial has worked.
 ================================================================================
- mzd-wireless-carplay v1.0.0 - (c) 2026 Dang Khoa (dangkhoa116) - MIT
+ mzd-wireless-carplay v1.0.1 - (c) 2026 Dang Khoa (dangkhoa116) - MIT
  github.com/dangkhoa116/mzd-wireless-carplay
 ================================================================================

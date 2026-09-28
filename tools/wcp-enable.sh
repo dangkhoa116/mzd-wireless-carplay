@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Part of mzd-wireless-carplay v1.0.0
+# Part of mzd-wireless-carplay v1.0.1
 #   https://github.com/dangkhoa116/mzd-wireless-carplay
 # Copyright (c) 2026 Dang Khoa (dangkhoa116). MIT License - see LICENSE.
 # SPDX-License-Identifier: MIT
@@ -85,7 +85,7 @@ esac
 [ "$TRIALS" -ge 1 ] || { echo "!! --trials must be at least 1" >&2; exit 2; }
 
 echo "=== wcp-enable (dry-run=$([ $GO = 0 ] && echo yes || echo no)) ==="
-echo "mzd-wireless-carplay v1.0.0 - Dang Khoa (dangkhoa116) - github.com/dangkhoa116/mzd-wireless-carplay"
+echo "mzd-wireless-carplay v1.0.1 - Dang Khoa (dangkhoa116) - github.com/dangkhoa116/mzd-wireless-carplay"
 
 # --- preflight: read-only checks -------------------------------------------
 [ -f "$GBT" ] || { echo "!! $GBT missing - wrong unit or bad root" >&2; exit 1; }
@@ -154,7 +154,9 @@ usb_writable() {
 if [ -n "$USB" ]; then
     usb_writable "$USB" || { echo "   (USB $USB is read-only - backup goes to /data_persist only)"; USB=""; }
 else
-    for c in /tmp/mnt/sd* /mnt/sd* /media/sd*; do
+    # Only real USB sticks (sda1, sdb1, ...), never the navigation SD card
+    # (/tmp/mnt/sd_nav), which a plain sd* pattern would try first.
+    for c in /tmp/mnt/sd[a-z][0-9]* /mnt/sd[a-z][0-9]* /media/sd[a-z][0-9]*; do
         [ -d "$c" ] && usb_writable "$c" && { USB="$c"; break; }
     done
 fi

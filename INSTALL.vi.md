@@ -153,8 +153,6 @@ Chạy lệnh này **trước khi đại lý cập nhật phần mềm**. Giữ 
 | `currently returns: 2` | Máy đã là phần cứng không dây sẵn, không cần làm gì. |
 | Có dòng `!!` | Script đã tự hoàn tác. Không reboot, đọc thông báo. |
 
-**Không cài AIO tweaks trên firmware 74** — không có firmware để nạp lại.
-
 ---
 
 mzd-wireless-carplay v1.0.2 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay

@@ -36,7 +36,7 @@ Full explanation: [`docs/how-it-works.md`](docs/how-it-works.md).
 - The root kit **[mzd-evo/mzd-connect-1-root](https://github.com/mzd-evo/mzd-connect-1-root)**
   (green **Code** button → **Download ZIP**). It's a separate project with no
   license, so it isn't bundled here — its `css`, `js`, `mp3` and `dev.html` go
-  on the stick next to this kit. **Terminal only — do not install AIO tweaks on v74.**
+  on the stick next to this kit.
 - An iPhone
 
 ## Install

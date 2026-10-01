@@ -53,7 +53,7 @@ UNDO (and before any dealer software update)
 BLACK SCREEN AFTER A TRIAL REBOOT
    Wait 5 min, then do step 2. The next boot is wired by itself.
 
-NEVER: AIO tweaks on v74. --permanent before a trial has worked.
+NEVER: --permanent before a trial has worked.
 ================================================================================
  mzd-wireless-carplay v1.0.2 - (c) 2026 Dang Khoa (dangkhoa116) - MIT
  github.com/dangkhoa116/mzd-wireless-carplay

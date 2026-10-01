@@ -10,7 +10,7 @@ You need **two downloads**, and both go on the stick:
 
 | Download | From | Why |
 | --- | --- | --- |
-| This kit | `mzd-wireless-carplay-v1.0.1.zip` on the [Releases](https://github.com/dangkhoa116/mzd-wireless-carplay/releases) page | the scripts that switch on wireless CarPlay |
+| This kit | `mzd-wireless-carplay-v1.0.2.zip` on the [Releases](https://github.com/dangkhoa116/mzd-wireless-carplay/releases) page | the scripts that switch on wireless CarPlay |
 | The root kit | [mzd-evo/mzd-connect-1-root](https://github.com/mzd-evo/mzd-connect-1-root) → green **Code** button → **Download ZIP** | the MP3s that open the root terminal in the car |
 
 The root kit is a separate project with no license, so it can't be bundled
@@ -60,7 +60,7 @@ this step — the car never goes online.
 The two most common mistakes, and what the car shows:
 
 - Only this kit on the stick → **"No Playable Files"**
-- Files left inside `mzd-connect-1-root-main\` or `mzd-wireless-carplay-v1.0.1\`
+- Files left inside `mzd-connect-1-root-main\` or `mzd-wireless-carplay-v1.0.2\`
   → music plays but no **^** menu, or `can't open` in the terminal
 
 ## 2. Get a root terminal (in the car)
@@ -168,4 +168,4 @@ Do this before any dealer software update. Keep the USB stick and the
 
 ---
 
-mzd-wireless-carplay v1.0.1 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay
+mzd-wireless-carplay v1.0.2 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay

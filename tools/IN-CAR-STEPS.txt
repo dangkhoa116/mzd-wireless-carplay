@@ -16,6 +16,11 @@ OPEN THE TERMINAL
       id                  -> must show uid=0
       ls /tmp/mnt         -> find sda1
 
+EASY MODE - one command, then a number menu:
+      sh /mnt/sda1/go.sh
+   Menu: 1 install (trial)  2 permanent  3 status  4 rollback.
+   It runs the same steps below for you. The numbered steps are the manual way.
+
 1. BACKUP (read-only, several minutes)
       sh /tmp/mnt/sda1/cmu-collect.sh --full-backup
    Needs: "verified: archive lists cleanly" and "exit code: 1".
@@ -50,6 +55,6 @@ BLACK SCREEN AFTER A TRIAL REBOOT
 
 NEVER: AIO tweaks on v74. --permanent before a trial has worked.
 ================================================================================
- mzd-wireless-carplay v1.0.1 - (c) 2026 Dang Khoa (dangkhoa116) - MIT
+ mzd-wireless-carplay v1.0.2 - (c) 2026 Dang Khoa (dangkhoa116) - MIT
  github.com/dangkhoa116/mzd-wireless-carplay
 ================================================================================

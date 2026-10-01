@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.2: one-command menu (go.sh)
+
+- `go.sh` — a short, number-menu wrapper for the terminal method. The whole flow
+  becomes one short typed line (`sh /mnt/sda1/go.sh`) plus a single digit:
+  install (trial), make permanent, status, or rollback. It calls the same tested
+  `wcp-enable.sh` / `wcp-rollback.sh`; the gate and its self-expiring safety net
+  are unchanged.
+
 ## v1.0.1: never write to the navigation SD card
 
 - `wcp-enable.sh` and `cmu-collect.sh`: when no stick path is given, the
@@ -28,4 +36,4 @@ music, GPS and phone calls.
 
 ---
 
-mzd-wireless-carplay v1.0.1 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay
+mzd-wireless-carplay v1.0.2 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay

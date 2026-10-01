@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Part of mzd-wireless-carplay v1.0.1
+# Part of mzd-wireless-carplay v1.0.2
 #   https://github.com/dangkhoa116/mzd-wireless-carplay
 # Copyright (c) 2026 Dang Khoa (dangkhoa116). MIT License - see LICENSE.
 # SPDX-License-Identifier: MIT
@@ -13,7 +13,7 @@
 # users download it from its own repository.
 
 set -e
-VERSION="${1:-v1.0.1}"
+VERSION="${1:-v1.0.2}"
 ROOT=`cd "\`dirname "$0"\`/.." && pwd`
 OUT="$ROOT/dist"
 STAGE="$OUT/stage"
@@ -21,7 +21,7 @@ ZIP="$OUT/mzd-wireless-carplay-$VERSION.zip"
 
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
-for f in wcp-enable.sh wcp-gate.sh wcp-rollback.sh cmu-collect.sh IN-CAR-STEPS.txt; do
+for f in wcp-enable.sh wcp-gate.sh wcp-rollback.sh cmu-collect.sh go.sh IN-CAR-STEPS.txt; do
     cp "$ROOT/tools/$f" "$STAGE/"
 done
 cp "$ROOT/INSTALL.md" "$STAGE/INSTALL.txt"

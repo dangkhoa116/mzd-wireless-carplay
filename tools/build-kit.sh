@@ -21,7 +21,7 @@ ZIP="$OUT/mzd-wireless-carplay-$VERSION.zip"
 
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
-for f in wcp-enable.sh wcp-gate.sh wcp-rollback.sh cmu-collect.sh go.sh IN-CAR-STEPS.txt; do
+for f in wcp-enable.sh wcp-gate.sh wcp-rollback.sh cmu-collect.sh go.sh IN-CAR-STEPS.txt IN-CAR-STEPS.vi.txt; do
     cp "$ROOT/tools/$f" "$STAGE/"
 done
 cp "$ROOT/INSTALL.md" "$STAGE/INSTALL.txt"

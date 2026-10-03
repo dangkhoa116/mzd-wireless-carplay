@@ -1,0 +1,61 @@
+================================================================================
+ MAZDA CONNECT - WIRELESS CARPLAY GỐC - CÁC BƯỚC LÀM TRÊN XE
+================================================================================
+Đỗ xe, nổ máy. Cắm USB + bàn phím USB vào hai cổng (không dùng hub).
+Không cắm iPhone bằng cáp. USB thường hiện là sda1 - cứ dùng theo cái mà
+`ls /tmp/mnt` hiện ra. Terminal không gõ được _ hay | và Ctrl+C không dừng
+được lệnh.
+
+USB (FAT32) cần CẢ HAI thứ, để ở thư mục gốc, không bỏ vào folder con:
+  root kit:  css\  js\  mp3\  dev.html     (github.com/mzd-evo/mzd-connect-1-root)
+  kit này:   wcp-*.sh  cmu-collect.sh  *.txt
+  Xe báo "No Playable Files" = thiếu root kit.
+
+MỞ TERMINAL
+  Chọn USB làm nguồn nhạc -> phát nhạc -> chạm "^" -> "Open terminal" -> ~20 giây.
+  (Đừng chạm "Set UI region: EU".)
+      id                  -> phải hiện uid=0
+      ls /tmp/mnt         -> tìm sda1
+
+CÁCH NHANH - một lệnh, rồi chọn số trong menu:
+      sh /mnt/sda1/go.sh
+   Menu: 1 cài (chạy thử)  2 vĩnh viễn  3 trạng thái  4 gỡ.
+   Nó tự chạy các bước bên dưới cho bạn. Các bước đánh số là cách làm thủ công.
+
+1. SAO LƯU (chỉ đọc, mất vài phút)
+      sh /tmp/mnt/sda1/cmu-collect.sh --full-backup
+   Cần thấy: "verified: archive lists cleanly" và "exit code: 1".
+
+2. BIẾT CÁCH KHÔI PHỤC
+   Tắt máy, mở/đóng cửa, khóa xe, đợi ~10 phút, nổ máy -> hiện logo Mazda.
+
+3. MỘT LẦN KHỞI ĐỘNG CHẠY THỬ
+      sh /tmp/mnt/sda1/wcp-enable.sh /tmp/mnt/sda1          (chạy thử, chưa ghi)
+      sh /tmp/mnt/sda1/wcp-enable.sh /tmp/mnt/sda1 --yes
+   Cần thấy: "DONE" và "Trial boots armed: 1". Có dòng "!!" -> dừng, đừng reboot.
+      sync
+      reboot
+
+4. GHÉP ĐÔI (trên iPhone)
+   CarPlay: quên xe. Bluetooth: quên xe. Ghép đôi lại từ xe.
+   Chấp nhận "Use Wireless CarPlay?".
+
+5. KIỂM TRA LƯỚI AN TOÀN
+      reboot                -> phải quay lại chế độ CÓ DÂY; thử CarPlay bằng cáp.
+
+6. GIỮ LUÔN
+      sh /tmp/mnt/sda1/wcp-enable.sh /tmp/mnt/sda1 --yes --permanent
+      sync
+      reboot
+
+GỠ BỎ (và trước mỗi lần hãng cập nhật phần mềm)
+      sh /tmp/mnt/sda1/wcp-rollback.sh
+
+MÀN HÌNH ĐEN SAU KHI REBOOT CHẠY THỬ
+   Đợi 5 phút, rồi làm bước 2. Lần khởi động sau sẽ tự về chế độ có dây.
+
+KHÔNG BAO GIỜ: đặt --permanent trước khi lần chạy thử đã thành công.
+================================================================================
+ mzd-wireless-carplay v1.0.2 - (c) 2026 Đăng Khoa (dangkhoa116) - MIT
+ github.com/dangkhoa116/mzd-wireless-carplay
+================================================================================

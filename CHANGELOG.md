@@ -6,7 +6,8 @@
   becomes one short typed line (`sh /mnt/sda1/go.sh`) plus a single digit:
   install (trial), make permanent, status, or rollback. It calls the same tested
   `wcp-enable.sh` / `wcp-rollback.sh`; the gate and its self-expiring safety net
-  are unchanged.
+  are unchanged. Every action is also written to `wcp-go.log` on the USB, so a
+  failed install can be read back without photographing the screen.
 
 ## v1.0.1: never write to the navigation SD card
 

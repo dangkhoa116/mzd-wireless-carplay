@@ -20,6 +20,8 @@ EASY MODE - one command, then a number menu:
       sh /mnt/sda1/go.sh
    Menu: 1 install (trial)  2 permanent  3 status  4 rollback.
    It runs the same steps below for you. The numbered steps are the manual way.
+   Everything it does is also saved to wcp-go.log on the USB (read it if an
+   install fails).
 
 1. BACKUP (read-only, several minutes)
       sh /tmp/mnt/sda1/cmu-collect.sh --full-backup

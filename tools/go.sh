@@ -15,6 +15,10 @@
 # wcp-rollback.sh) so there is nothing long to type in the car. It takes no
 # character the diag keyboard cannot produce (no "_", no "|").
 #
+# Everything an action prints is also saved to wcp-go.log on the USB, so a
+# failed install on a customer car can be read back later (pull the USB, open
+# wcp-go.log) instead of photographing the screen.
+#
 # Non-interactive shortcuts (optional):
 #     sh /mnt/sda1/go.sh on     trial install (1 boot) + reboot
 #     sh /mnt/sda1/go.sh perm   make permanent + reboot
@@ -44,6 +48,30 @@ SIG="wcp-gate.sh"
 
 say() { echo "$@"; }
 line() { echo "------------------------------------------"; }
+
+# --- logging ---------------------------------------------------------------
+# Keep a transcript on the USB so a failed install can be read back later.
+LOG="$HERE/wcp-go.log"
+mount -o remount,rw "$HERE" 2>/dev/null || true
+if : >> "$LOG" 2>/dev/null; then
+    { echo ""; echo "===== go.sh run: `date 2>/dev/null` ====="; } >> "$LOG" 2>/dev/null
+    say "Log: $LOG"
+else
+    LOG=""        # USB not writable - fall back to screen only
+fi
+
+# Run a command, show it on screen AND append it to the log, and still return
+# the command's own exit code (not tee's). POSIX fd trick; works on BusyBox.
+runlog() {
+    if [ -n "$LOG" ]; then
+        exec 3>&1
+        __rc=`{ { "$@" 2>&1; echo $? >&4; } | tee -a "$LOG" >&3; } 4>&1`
+        exec 3>&-
+        sync 2>/dev/null
+        return ${__rc:-1}
+    fi
+    "$@"
+}
 
 need() {
     if [ ! -f "$ENABLE" ] || [ ! -f "$ROLLBACK" ]; then
@@ -75,10 +103,10 @@ status() {
     line
 }
 
-do_trial() { need; say ">> Trial install (1 boot) + reboot"; sh "$ENABLE" "$HERE" --yes --reboot; }
-do_perm()  { need; say ">> Make permanent + reboot";        sh "$ENABLE" "$HERE" --yes --permanent --reboot; }
-do_off()   { need; say ">> Undo / rollback + reboot";        sh "$ROLLBACK"; }
-do_try()   { need; say ">> Dry-run (shows the plan, changes nothing)"; sh "$ENABLE" "$HERE"; }
+do_trial() { need; say ">> Trial install (1 boot) + reboot"; runlog sh "$ENABLE" "$HERE" --yes --reboot; }
+do_perm()  { need; say ">> Make permanent + reboot";        runlog sh "$ENABLE" "$HERE" --yes --permanent --reboot; }
+do_off()   { need; say ">> Undo / rollback + reboot";        runlog sh "$ROLLBACK"; }
+do_try()   { need; say ">> Dry-run (shows the plan, changes nothing)"; runlog sh "$ENABLE" "$HERE"; }
 
 # --- non-interactive shortcuts ---------------------------------------------
 case "$1" in

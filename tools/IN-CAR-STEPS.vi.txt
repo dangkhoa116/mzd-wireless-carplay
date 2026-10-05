@@ -21,6 +21,7 @@ CÁCH NHANH - một lệnh, rồi chọn số trong menu:
       sh /mnt/sda1/go.sh
    Menu: 1 cài (chạy thử)  2 vĩnh viễn  3 trạng thái  4 gỡ.
    Nó tự chạy các bước bên dưới cho bạn. Các bước đánh số là cách làm thủ công.
+   Mọi thứ nó làm cũng được ghi vào wcp-go.log trên USB (lỗi thì mở file này ra xem).
 
 1. SAO LƯU (chỉ đọc, mất vài phút)
       sh /tmp/mnt/sda1/cmu-collect.sh --full-backup

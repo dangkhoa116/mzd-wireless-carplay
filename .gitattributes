@@ -1,0 +1,5 @@
+# The head unit's BusyBox sh chokes on CRLF, and tools/build-kit.sh refuses to
+# ship it. Check every text file out with LF, even on Windows with
+# core.autocrlf=true, so the kit builds from any checkout.
+* text=auto eol=lf
+*.zip binary

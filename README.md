@@ -5,7 +5,8 @@ unit that shipped **wired-only** — no dongle, no hardware change, no firmware 
 
 **Status: working.** Tested on a 2025 Mazda CX-5 (Vietnam), CMU150, firmware
 **74.00.331 4A N**: wireless CarPlay, music, GPS and phone calls all work, and
-every service starts normally in wireless mode.
+every service starts normally in wireless mode. **74.00.333** carries the same
+files byte for byte ([`docs/firmware.md`](docs/firmware.md)).
 
 > Read [`DISCLAIMER.md`](DISCLAIMER.md) first. This modifies your car's head unit.
 > The default install is a **one-boot trial that undoes itself**; only make it
@@ -30,7 +31,7 @@ Full explanation: [`docs/how-it-works.md`](docs/how-it-works.md).
 ## What you need
 
 - A Mazda Connect unit on v74 firmware that has `/jci/sm/sm_WCP.conf`
-  (tested: 74.00.331 — the script checks this for you)
+  (tested: 74.00.331; 74.00.333 has identical files — the script checks this for you)
 - A USB stick formatted **FAT32** (Windows: use Rufus → "Large FAT32" for sticks over 32 GB)
 - A **USB keyboard** (a USB mouse helps if the touchscreen doesn't respond in the diagnostic menu)
 - The root kit **[mzd-evo/mzd-connect-1-root](https://github.com/mzd-evo/mzd-connect-1-root)**
@@ -92,8 +93,9 @@ Build the release zip yourself with `sh tools/build-kit.sh`.
   could affect it more than a 5 GHz factory unit.
 - **Android Auto** is untested in wireless mode (the wireless config changes its
   arguments).
-- **Firmware updates** from a dealer can replace the modified files. Roll back
-  before an update; re-install after.
+- **Firmware updates** wipe the mod: the gate is removed and the unit is
+  un-rooted. Roll back before an update; after it, re-root and install again.
+  Your backup in `/data_persist` survives. Details: [`docs/firmware.md`](docs/firmware.md).
 - The debug terminal keyboard on this unit cannot type `_` or `|`, and `Ctrl+C`
   does not stop a running command. The commands in this project avoid both.
 

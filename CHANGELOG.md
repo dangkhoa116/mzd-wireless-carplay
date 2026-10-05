@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased: firmware 74.00.333
+
+- `docs/firmware.md` — 74.00.333 verified compatible: `autostart`,
+  `get_board_type.sh`, `sm_WCP.conf`, `sm.conf` and `jci-fw.sh` are
+  byte-identical to 74.00.331, and only six unrelated files in `/jci` changed.
+  No script changes needed. Not yet run on a car on 74.00.333.
+- Documents what a dealer update does: the 74.00.333 package is a full
+  reinstall that reformats `/` (removing the gate and root access) but leaves
+  `/data_persist` and its backups in place. README, INSTALL.md and INSTALL.vi.md
+  now say to re-root and install again afterwards.
+- The same update erases the car's Bluetooth pairings (`/data`); seen on the car
+  as "Unable to Pair Device / Invalid Code Entry". Both install guides now list
+  the clean re-pair steps (forget the car on the iPhone, Bluetooth and CarPlay).
+- `.gitattributes` checks every text file out with LF. On Windows, Git's default
+  `core.autocrlf=true` checked the scripts out as CRLF, and `tools/build-kit.sh`
+  refused to build from that checkout.
+
 ## v1.0.2: one-command menu (go.sh)
 
 - `go.sh` — a short, number-menu wrapper for the terminal method. The whole flow

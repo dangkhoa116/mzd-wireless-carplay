@@ -2,7 +2,8 @@
 
 Bật **CarPlay không dây gốc của Mazda** trên đầu Mazda Connect chỉ có CarPlay
 có dây. Không cần dongle, không thay phần cứng, không nạp firmware.
-Đã chạy trên CX-5 2025 (Việt Nam), firmware **74.00.331 4A N**.
+Đã chạy trên CX-5 2025 (Việt Nam), firmware **74.00.331 4A N**. Firmware
+**74.00.333** có các file giống hệt ([`docs/firmware.md`](docs/firmware.md)).
 
 Đỗ xe, nổ máy. **Không làm khi đang lái.** Đọc [`DISCLAIMER.md`](DISCLAIMER.md) trước.
 
@@ -140,6 +141,10 @@ sh /tmp/mnt/sda1/wcp-rollback.sh
 
 Chạy lệnh này **trước khi đại lý cập nhật phần mềm**. Giữ USB và thư mục backup.
 
+Cập nhật phần mềm sẽ xoá bản mod và mất quyền root. Muốn có lại CarPlay không
+dây: root lại, rồi làm lại hướng dẫn này từ bước 2. Firmware 74.00.333 làm giống
+hệt 74.00.331 — xem [`docs/firmware.md`](docs/firmware.md).
+
 ## Khi có sự cố
 
 | Hiện tượng | Cách xử lý |
@@ -147,6 +152,7 @@ Chạy lệnh này **trước khi đại lý cập nhật phần mềm**. Giữ 
 | "No Playable Files" khi chọn nguồn USB | Thiếu bộ root: chép `css`, `js`, `mp3`, `dev.html` từ mzd-connect-1-root vào gốc USB. |
 | USB phát nhạc nhưng không hiện menu **^** | Bộ root nằm trong thư mục con - chuyển `css`, `js`, `mp3`, `dev.html` ra gốc USB. |
 | Màn hình đen sau khi reboot thử | Chờ 5 phút, rồi khởi động lại thật (bước 4). Lần sau tự về có dây. |
+| "Unable to Pair Device" / "Invalid Code Entry" sau khi đại lý cập nhật | Bản cập nhật đã xoá danh sách ghép đôi Bluetooth của xe, nhưng iPhone vẫn nhớ xe. Trên iPhone: Cài đặt → Bluetooth → ⓘ → Quên thiết bị này, và Cài đặt → Cài đặt chung → CarPlay → chọn xe → Quên xe này. Xoá iPhone trên xe, rồi ghép đôi lại và xác nhận mã 6 số ở cả hai màn hình. |
 | `No writable USB directory found` | `mount -o remount,rw /tmp/mnt/sda1` rồi chạy lại, có ghi đường dẫn. |
 | `can't open '/tmp/mnt/sda1wcp-enable.sh'` | Thiếu dấu `/` sau `sda1`. |
 | `can't open '/tmp/mnt/sda1/...'` | USB không phải `sda1`. Gõ `ls /tmp/mnt` rồi dùng `sdb1` (hoặc `sd…1` khác) nó hiện ra, ở cả hai chỗ trong lệnh. `sd_nav` là thẻ bản đồ dẫn đường, không phải USB. |

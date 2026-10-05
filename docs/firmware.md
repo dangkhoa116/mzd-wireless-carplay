@@ -50,17 +50,17 @@ Kept:
 
 ## After an update
 
-0. Pair the phone again, starting clean. Seen on the car after the 74.00.333
+1. Pair the phone again, starting clean. Seen on the car after the 74.00.333
    update: Bluetooth pairing fails with **Unable to Pair Device / Invalid Code
    Entry**. The car pairs by numeric comparison (`ioCap="DISPLAY_YES_NO"` in
    `BdsConfiguration.xml`), and the message comes from `bds` reporting
    `PairingFailed`. On the iPhone, forget the car under Bluetooth **and** under
    General → CarPlay; delete the iPhone on the car; then pair, confirming the
    6-digit code on both screens.
-1. Re-root with [mzd-evo/mzd-connect-1-root](https://github.com/mzd-evo/mzd-connect-1-root).
+2. Re-root with [mzd-evo/mzd-connect-1-root](https://github.com/mzd-evo/mzd-connect-1-root).
    Its surface in `/jci/gui` is unchanged between the two builds — the only
    file that differs there is a language dictionary.
-2. Run the install again from step 2 of [`../INSTALL.md`](../INSTALL.md).
+3. Run the install again from step 2 of [`../INSTALL.md`](../INSTALL.md).
 
 `wcp-enable.sh` never overwrites an existing backup, so the originals kept in
 `/data_persist/wcp-mod/backup` before the update are reused. On 74.00.333 that
@@ -77,4 +77,4 @@ or an incremental update.
 
 ---
 
-mzd-wireless-carplay v1.0.2 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay
+mzd-wireless-carplay v1.0.3 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay

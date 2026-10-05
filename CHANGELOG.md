@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: firmware 74.00.333
+## v1.0.3: firmware 74.00.333, Vietnamese in-car steps, per-install log
 
 - `docs/firmware.md` — 74.00.333 verified compatible: `autostart`,
   `get_board_type.sh`, `sm_WCP.conf`, `sm.conf` and `jci-fw.sh` are
@@ -16,6 +16,11 @@
 - `.gitattributes` checks every text file out with LF. On Windows, Git's default
   `core.autocrlf=true` checked the scripts out as CRLF, and `tools/build-kit.sh`
   refused to build from that checkout.
+- `go.sh` now writes a transcript of each action (stdout and stderr, errors
+  included) to `wcp-go.log` on the USB while still showing it on screen, so a
+  failed install can be read back later without photographing the terminal.
+- `IN-CAR-STEPS.vi.txt` — a Vietnamese translation of the in-car terminal steps,
+  now included in the release kit.
 
 ## v1.0.2: one-command menu (go.sh)
 
@@ -23,8 +28,7 @@
   becomes one short typed line (`sh /mnt/sda1/go.sh`) plus a single digit:
   install (trial), make permanent, status, or rollback. It calls the same tested
   `wcp-enable.sh` / `wcp-rollback.sh`; the gate and its self-expiring safety net
-  are unchanged. Every action is also written to `wcp-go.log` on the USB, so a
-  failed install can be read back without photographing the screen.
+  are unchanged.
 
 ## v1.0.1: never write to the navigation SD card
 
@@ -54,4 +58,4 @@ music, GPS and phone calls.
 
 ---
 
-mzd-wireless-carplay v1.0.2 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay
+mzd-wireless-carplay v1.0.3 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay

@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Part of mzd-wireless-carplay v1.0.2
+# Part of mzd-wireless-carplay v1.0.3
 #   https://github.com/dangkhoa116/mzd-wireless-carplay
 # Copyright (c) 2026 Dang Khoa (dangkhoa116). MIT License - see LICENSE.
 # SPDX-License-Identifier: MIT

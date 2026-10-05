@@ -57,6 +57,6 @@ MÀN HÌNH ĐEN SAU KHI REBOOT CHẠY THỬ
 
 KHÔNG BAO GIỜ: đặt --permanent trước khi lần chạy thử đã thành công.
 ================================================================================
- mzd-wireless-carplay v1.0.2 - (c) 2026 Đăng Khoa (dangkhoa116) - MIT
+ mzd-wireless-carplay v1.0.3 - (c) 2026 Đăng Khoa (dangkhoa116) - MIT
  github.com/dangkhoa116/mzd-wireless-carplay
 ================================================================================

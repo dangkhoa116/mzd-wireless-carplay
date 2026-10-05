@@ -13,7 +13,7 @@ Cần **hai file tải về**, cả hai đều chép vào USB:
 
 | Tải gì | Ở đâu | Để làm gì |
 | --- | --- | --- |
-| Bộ kit này | `mzd-wireless-carplay-v1.0.2.zip` ở trang [Releases](https://github.com/dangkhoa116/mzd-wireless-carplay/releases) | các script bật CarPlay không dây |
+| Bộ kit này | `mzd-wireless-carplay-v1.0.3.zip` ở trang [Releases](https://github.com/dangkhoa116/mzd-wireless-carplay/releases) | các script bật CarPlay không dây |
 | Bộ root | [mzd-evo/mzd-connect-1-root](https://github.com/mzd-evo/mzd-connect-1-root) → nút xanh **Code** → **Download ZIP** | các file MP3 mở terminal root trong xe |
 
 Bộ root là dự án riêng, không có giấy phép, nên không được đóng gói kèm ở đây
@@ -58,7 +58,7 @@ rồi chép sang. Sau bước này không cần internet nữa — xe không bao
 Hai lỗi hay gặp nhất:
 
 - Chỉ có bộ kit này → xe báo **"No Playable Files"**
-- File còn nằm trong `mzd-connect-1-root-main\` hoặc `mzd-wireless-carplay-v1.0.2\`
+- File còn nằm trong `mzd-connect-1-root-main\` hoặc `mzd-wireless-carplay-v1.0.3\`
   → phát nhạc nhưng không hiện menu **^**, hoặc terminal báo `can't open`
 
 ## 2. Vào terminal root (trong xe)
@@ -161,4 +161,4 @@ hệt 74.00.331 — xem [`docs/firmware.md`](docs/firmware.md).
 
 ---
 
-mzd-wireless-carplay v1.0.2 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay
+mzd-wireless-carplay v1.0.3 · © 2026 Đăng Khoa ([@dangkhoa116](https://github.com/dangkhoa116)) · MIT License · https://github.com/dangkhoa116/mzd-wireless-carplay

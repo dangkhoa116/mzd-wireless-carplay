@@ -153,6 +153,10 @@ sh /tmp/mnt/sda1/wcp-rollback.sh
 Do this before any dealer software update. Keep the USB stick and the
 `cmu-collect-…` backup.
 
+An update removes the mod and un-roots the unit. To get wireless CarPlay back
+afterwards, root it again and repeat this guide from step 2. 74.00.333 works the
+same as 74.00.331 — see [`docs/firmware.md`](docs/firmware.md).
+
 ## If something goes wrong
 
 | Symptom | What to do |
@@ -160,6 +164,7 @@ Do this before any dealer software update. Keep the USB stick and the
 | "No Playable Files" on the USB source | The root kit is missing: copy `css`, `js`, `mp3` and `dev.html` from mzd-connect-1-root to the root of the stick. |
 | USB plays but no **^** menu appears | The root kit is in a subfolder - move `css`, `js`, `mp3`, `dev.html` to the root. |
 | Black screen after the trial reboot | Wait 5 min, then force a real reboot (step 4). Next boot is wired. |
+| "Unable to Pair Device" / "Invalid Code Entry" after a dealer update | The update erased the car's Bluetooth pairings, but the iPhone still remembers the car. On the iPhone: Settings → Bluetooth → ⓘ → Forget This Device, and Settings → General → CarPlay → the car → Forget This Car. Delete the iPhone on the car too, then pair again and confirm the 6-digit code on both screens. |
 | `No writable USB directory found` | `mount -o remount,rw /tmp/mnt/sda1`, then run it again with the path. |
 | `can't open '/tmp/mnt/sda1wcp-enable.sh'` | A `/` is missing after `sda1`. |
 | `can't open '/tmp/mnt/sda1/...'` | Your stick is not `sda1`. Run `ls /tmp/mnt` and use the `sdb1` (or other `sd…1`) it shows, in both places of the command. `sd_nav` is the navigation map card, not your stick. |

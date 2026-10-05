@@ -25,7 +25,7 @@ and `hostapd` for running an access point.
 
 ## 2. One script decides which config runs
 
-`/usr/bin/autostart` (74.00.331):
+`/usr/bin/autostart` (74.00.331; byte-identical in 74.00.333 — see [`firmware.md`](firmware.md)):
 
 ```sh
 $(/jci/scripts/get_board_type.sh)

@@ -28,6 +28,28 @@ says so, and otherwise falls back to the original pin check.
 
 Full explanation: [`docs/how-it-works.md`](docs/how-it-works.md).
 
+## Which cars this works on
+
+This only **switches on wireless CarPlay that Mazda already built into the
+firmware and left disabled**. That code (`/jci/sm/sm_WCP.conf`) exists only on
+the newer **Mazda Connect (CMU150)** generation, so that is the only generation
+this applies to.
+
+| Head unit | Example cars | Firmware | Works? |
+| --- | --- | --- | --- |
+| **New Mazda Connect (CMU150)** | Mazda3 / CX-30 (2019+ new gen), **CX-5 2023+**, CX-60 / CX-90 | **v74** (74.00.xxx) | ✅ Yes — the target of this project |
+| **Old Mazda Connect (CMU1)** | CX-5 2014–2021, older Mazda 3 / 6, CX-8 | v56 / v59 / v70 | ❌ No — the firmware has no wireless CarPlay to unlock |
+
+**Don't judge by model year — check the unit itself:**
+
+- Firmware (Settings → About / System) starts with **`74.`** → new generation.
+- Or just run the installer: it checks for `/jci/sm/sm_WCP.conf` and stops safely
+  if your unit doesn't have it.
+
+Swapping the wired-CarPlay USB hub does **not** add wireless — wireless needs the
+firmware's own support, which only the new generation has. Exact model/year
+boundaries vary by market, so always verify by firmware + `sm_WCP.conf`, not by year.
+
 ## What you need
 
 - A Mazda Connect unit on v74 firmware that has `/jci/sm/sm_WCP.conf`

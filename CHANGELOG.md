@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Fix: `go.sh` status (option 3) showed a permanent install as
+  "TRIAL, 999996 boot(s) left" after the first few boots. The gate counts the
+  permanent marker (999999) down by one each boot, so status now treats any
+  value of 900000 or more as permanent, and a used-up trial (0) as "next boot
+  is WIRED". Display only: the gate's boot decision was always correct.
+  Found by running the full install / boot / rollback cycle on a simulated
+  head unit (BusyBox ash, fake `jci-dialog`, synthetic `sm*.conf`).
+
 ## v1.0.3: firmware 74.00.333, Vietnamese in-car steps, per-install log
 
 - `docs/firmware.md` — 74.00.333 verified compatible: `autostart`,

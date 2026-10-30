@@ -93,9 +93,17 @@ status() {
     fi
     if [ -f "$MARKER" ]; then
         n=`cat "$MARKER" 2>/dev/null`
+        # The gate spends one per boot even when permanent (999999 counts
+        # down), so anything this large is the permanent setting.
         case "$n" in
-            999999) say "Marker / The:    PERMANENT (no auto-expiry)" ;;
-            *)      say "Marker / The:    TRIAL, $n boot(s) left" ;;
+            ''|*[!0-9]*) say "Marker / The:    TRIAL, 1 boot left" ;;
+            *) if [ "$n" -ge 900000 ]; then
+                   say "Marker / The:    PERMANENT (no auto-expiry)"
+               elif [ "$n" -eq 0 ]; then
+                   say "Marker / The:    trial used up -> next boot is WIRED"
+               else
+                   say "Marker / The:    TRIAL, $n boot(s) left"
+               fi ;;
         esac
     else
         say "Marker / The:    none -> next boot is WIRED"

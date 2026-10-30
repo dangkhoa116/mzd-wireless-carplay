@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- New: USB-autorun kit (`tools/autorun/`, built as
+  `mzd-wireless-carplay-<version>-usb-autorun.zip`). For a head unit that is
+  already rooted with USB autorun (as used by FMOnOff / KhoangCachHUD): insert
+  the stick and a touch menu opens with the current status, then
+  CAI DAT / GO BO / HUY and CHAY THU / VINH VIEN. It runs the same
+  `wcp-enable.sh` / `wcp-rollback.sh`; no root kit, keyboard or third-party
+  trigger needed. Without autorun: `sh /tmp/mnt/sda1/run.sh` from a root terminal.
+- New: simulated head-unit tests (`tests/`) covering the menu, trial expiry,
+  permanent mode, byte-exact rollback and the single-menu lock.
 - Fix: `go.sh` status (option 3) showed a permanent install as
   "TRIAL, 999996 boot(s) left" after the first few boots. The gate counts the
   permanent marker (999999) down by one each boot, so status now treats any

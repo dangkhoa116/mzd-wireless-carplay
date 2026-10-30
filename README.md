@@ -82,6 +82,18 @@ sh /tmp/mnt/sda1/wcp-enable.sh /tmp/mnt/sda1 --yes --permanent   # 6. keep it
 reboot
 ```
 
+### Already rooted with USB autorun? Touch menu, no typing
+
+If the head unit is already rooted and runs scripts from USB (the same way as
+FMOnOff / KhoangCachHUD), use `mzd-wireless-carplay-<version>-usb-autorun.zip`
+instead: extract it to the root of a FAT32 stick, insert it, and pick from the
+on-screen menu (status, then **CAI DAT** = install, **GO BO** = rollback,
+**HUY** = cancel; then **CHAY THU** = trial, **VINH VIEN** = permanent). It runs
+the same installer with the same trial safety net. It does not root the unit.
+No menu? From a root terminal: `sh /tmp/mnt/sda1/run.sh`. Use a stick of its
+own: its `tweaks.sh` / `dataRetrieval_config.txt` share names with other kits.
+Guide: `tools/autorun/HUONG-DAN.txt`.
+
 ## Undo
 
 ```sh
@@ -105,7 +117,7 @@ wired — no terminal needed.
 | `cmu-collect.sh` | Read-only backup + diagnostics (`--full-backup` copies all of `/jci` to the stick). |
 | `IN-CAR-STEPS.txt` | The in-car checklist. |
 
-Build the release zip yourself with `sh tools/build-kit.sh`.
+Build the release zips yourself with `sh tools/build-kit.sh` (terminal kit + USB-autorun kit).
 
 ## Known limitations
 

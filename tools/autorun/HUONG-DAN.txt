@@ -1,0 +1,44 @@
+================================================================================
+ CARPLAY KHONG DAY - BO CAI USB (autorun + menu cam ung)
+ mzd-wireless-carplay v1.0.3 - by Dang Khoa (dangkhoa116)
+ github.com/dangkhoa116/mzd-wireless-carplay
+================================================================================
+DIEU KIEN
+  - Mazda Connect doi moi (CMU150), firmware 74.xx. (59/70 = khong lam duoc.)
+  - Dau xe PHAI DA ROOT va CO AUTORUN USB (giong bo FMOnOff / KhoangCachHUD /
+    AIO). ZIP nay KHONG root, KHONG mo khoa dau xe.
+
+CHUAN BI USB
+  1. USB FAT32 (MBR), <= 32 GB, dung USB RIENG (khong chung bo cai khac).
+  2. Giai nen TOAN BO ZIP vao GOC USB, khong boc them thu muc. Tai goc phai co:
+       dataRetrieval_config.txt   jci-autoupdate   tweaks.sh   run.sh
+       wcp-menu.sh  wcp-enable.sh  wcp-gate.sh  wcp-rollback.sh
+  3. Khong ghi de tweaks.sh / dataRetrieval_config.txt cua bo cai khac (AIO, HUD...).
+
+CAI DAT
+  1. No may, doi man hinh Mazda len han. iPhone rut cap.
+  2. Cam USB. Doi menu "Wireless CarPlay" (dong Trang thai = da cai hay chua).
+       CAI DAT = cai     GO BO = go     HUY = thoat (chi xem trang thai)
+  3. Sau CAI DAT:  CHAY THU (chon truoc)  /  VINH VIEN (giu luon)
+  4. Xe tu cai va tu khoi dong lai. Rut USB.
+     Loi -> bao loi, KHONG khoi dong lai. Xem wcp-touch.log tren USB.
+  5. iPhone: quen xe trong Bluetooth + CarPlay. Xe: Apple CarPlay ->
+     AddNewDevice -> ghep lai -> bam "Use CarPlay".
+  6. Chay tot -> cam lai USB -> CAI DAT -> VINH VIEN.
+
+KHONG HIEN MENU (xe khong co autorun)
+  Mo root terminal, go:     sh /tmp/mnt/sda1/run.sh
+  Hoac dung menu so:        sh /tmp/mnt/sda1/go.sh
+
+GO BO (va TRUOC moi lan dai ly cap nhat phan mem):  cam USB -> GO BO.
+
+CO CAI THEM KHOANG CACH HUD?
+  Cai CarPlay -> VINH VIEN -> khoi dong lai -> ROI moi cai HUD.
+  Go: HUD truoc, CarPlay sau.
+
+--------------------------------------------------------------------------------
+ ENGLISH: needs a rooted CMU150 (fw 74) with USB autorun. Extract all to the
+ FAT32 USB root, insert, use the menu: CAI DAT=Install, GO BO=Rollback,
+ HUY=Cancel; CHAY THU=Trial (first), VINH VIEN=Permanent. No autorun ->
+ root terminal: sh /tmp/mnt/sda1/run.sh. Log: wcp-touch.log. MIT licensed.
+================================================================================

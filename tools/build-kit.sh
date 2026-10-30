@@ -7,7 +7,10 @@
 #
 # build-kit.sh - build the release zip that goes on the USB stick.
 #
-# Usage: sh tools/build-kit.sh [version]      -> dist/mzd-wireless-carplay-<version>.zip
+# Usage: sh tools/build-kit.sh [version]
+#   -> dist/mzd-wireless-carplay-<version>.zip              (terminal kit)
+#   -> dist/mzd-wireless-carplay-<version>-usb-autorun.zip  (touch menu, for a
+#      head unit that is already rooted with USB autorun - see tools/autorun/)
 #
 # The root payload (mzd-evo/mzd-connect-1-root) is deliberately not included:
 # users download it from its own repository.
@@ -40,4 +43,24 @@ rm -f "$ZIP"
 (cd "$STAGE" && zip -q -X "$ZIP" *)
 rm -rf "$STAGE"
 echo "built $ZIP"
+
+# --- USB-autorun kit: same scripts, opened from a touch menu ---------------
+AZIP="$OUT/mzd-wireless-carplay-$VERSION-usb-autorun.zip"
+mkdir -p "$STAGE"
+for f in wcp-enable.sh wcp-gate.sh wcp-rollback.sh cmu-collect.sh go.sh; do
+    cp "$ROOT/tools/$f" "$STAGE/"
+done
+for f in tweaks.sh run.sh wcp-menu.sh dataRetrieval_config.txt HUONG-DAN.txt; do
+    cp "$ROOT/tools/autorun/$f" "$STAGE/"
+done
+: > "$STAGE/jci-autoupdate"
+if grep -l "`printf '\r'`" "$STAGE"/* >/dev/null 2>&1; then
+    echo "CRLF line endings found in the autorun kit - fix before release" >&2
+    exit 1
+fi
+for f in "$STAGE"/*.sh; do sh -n "$f"; done
+rm -f "$AZIP"
+(cd "$STAGE" && zip -q -X "$AZIP" *)
+rm -rf "$STAGE"
+echo "built $AZIP"
 echo "mzd-wireless-carplay $VERSION - Dang Khoa (dangkhoa116) - github.com/dangkhoa116/mzd-wireless-carplay"

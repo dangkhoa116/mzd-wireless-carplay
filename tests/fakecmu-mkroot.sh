@@ -53,7 +53,17 @@ done
 # synthetic, healthy WCP chain (the strings wcp-enable.sh checks for)
 mkdir -p $R/data/integration
 printf '#!/bin/sh\n# synthetic start_network.sh\n[ "$1" = UCP ] && /jci/scripts/jci-fw.sh start || /jci/scripts/jci-fw.sh start WCP\n' > $R/jci/scripts/start_network.sh
-printf '#!/bin/sh\n# synthetic jci-fw.sh\n# iptables -N wcp_packets ; -A wcp_packets -p udp --dport 5353 -j ACCEPT\n' > $R/jci/scripts/jci-fw.sh
+cat > $R/jci/scripts/jci-fw.sh <<'M'
+#!/bin/sh
+# synthetic jci-fw.sh (same shape as stock: wcp_packets, 5353, wcpset, 36000 line)
+IPTABLES=/usr/sbin/iptables
+if [ "WCP" = "$1" ]; then
+    $IPTABLES -N wcp_packets
+    $IPTABLES -A wcp_packets -p udp -i wlan0 --dport 5353 -j ACCEPT
+fi
+    $IPTABLES -A INPUT -p tcp --dport 36000 -m state --state NEW,ESTABLISHED -j ACCEPT
+wcpset() { $IPTABLES -I INPUT 3 -i wlan0 -s 192.168.100.0/24 -j wcp_packets; }
+M
 printf '#!/bin/sh\n# synthetic autostart\n$(/jci/scripts/get_board_type.sh) ; [ $? = 2 ] && echo sm_WCP.conf\n' > $R/usr/bin/autostart
 chmod 755 $R/jci/scripts/start_network.sh $R/jci/scripts/jci-fw.sh $R/usr/bin/autostart
 echo 'JCI_SW_VER="74.00.331 4A N"' > $R/jci/version.ini

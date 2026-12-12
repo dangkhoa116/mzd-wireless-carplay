@@ -134,5 +134,39 @@ chk "warns not fully repaired" "echo \"\$out\" | grep -q 'NOT fully repaired'"
 sh $USB/wcp-rollback.sh --no-reboot >/dev/null 2>&1
 cp /tmp/good-snet $SN; rm -f $DEV; rm -rf $USB/stock; unset WCP_TEST_MD5_SNET
 
+echo "== 13. jci-fw.sh replaced by a root (SSH, no WCP) -> stock + SSH lines, rollback undoes it"
+JF=/jci/scripts/jci-fw.sh
+cp $JF /tmp/good-jfw
+printf '#!/bin/sh\n# rooted\nIPTABLES=/usr/sbin/iptables\n$IPTABLES -A INPUT -p tcp -m multiport --dports 22,24000,36000 -j ACCEPT\n' > $JF; cp $JF /tmp/bad-jfw
+mkdir -p $USB/stock; cp /tmp/good-jfw $USB/stock/jci-fw.sh
+export WCP_TEST_MD5_JFW=$(md5sum /tmp/good-jfw | cut -d' ' -f1)
+out=$(sh $USB/wcp-enable.sh $USB --yes 2>&1)
+chk "WCP part back (wcp_packets + wcpset)" "grep -q wcp_packets $JF && grep -q wcpset $JF"
+chk "SSH 22 and 24000 kept" "grep -q 'dport 22 .*mzd-wireless-carplay: SSH' $JF && grep -q 'dport 24000 ' $JF"
+chk "SSH lines right after the 36000 line" "grep -A1 'dport 36000' $JF | grep -q 'dport 22 '"
+chk "only the 2 lines differ from stock" "[ \$(grep -v 'mzd-wireless-carplay: SSH' $JF | cmp -s - /tmp/good-jfw && echo same) = same ] && [ \$(grep -c 'mzd-wireless-carplay: SSH' $JF) = 2 ]"
+chk "rooted copy saved" "cmp -s /data_persist/wcp-mod/repair/jci-fw.sh /tmp/bad-jfw"
+out=$(sh $USB/wcp-enable.sh $USB --yes 2>&1)
+chk "re-run: nothing added twice" "[ \$(grep -c 'mzd-wireless-carplay: SSH' $JF) = 2 ]"
+sh $USB/wcp-rollback.sh --no-reboot >/dev/null 2>&1
+chk "rollback: rooted jci-fw.sh put back" "cmp -s $JF /tmp/bad-jfw"
+
+echo "== 14. same, with --no-ssh -> plain stock"
+out=$(sh $USB/wcp-enable.sh $USB --yes --no-ssh 2>&1)
+chk "jci-fw.sh is exactly stock" "cmp -s $JF /tmp/good-jfw"
+sh $USB/wcp-rollback.sh --no-reboot >/dev/null 2>&1
+
+echo "== 15. stock jci-fw.sh already (other kit restored it), old rooted copy in wcp-restore-bak -> SSH added"
+cp /tmp/good-jfw $JF
+mkdir -p /data_persist/wcp-restore-bak/20261212_043636/jci/scripts
+cp /tmp/bad-jfw /data_persist/wcp-restore-bak/20261212_043636/jci/scripts/jci-fw.sh
+out=$(sh $USB/wcp-enable.sh $USB 2>&1)
+chk "dry run says SSH will be added" "echo \"\$out\" | grep -q 'SSH (22, 24000) was open before'"
+out=$(sh $USB/wcp-enable.sh $USB --yes 2>&1)
+chk "SSH added to stock" "[ \$(grep -v 'mzd-wireless-carplay: SSH' $JF | cmp -s - /tmp/good-jfw && echo same) = same ] && [ \$(grep -c 'mzd-wireless-carplay: SSH' $JF) = 2 ]"
+sh $USB/wcp-rollback.sh --no-reboot >/dev/null 2>&1
+chk "rollback: back to plain stock" "cmp -s $JF /tmp/good-jfw"
+rm -rf /data_persist/wcp-restore-bak $USB/stock; unset WCP_TEST_MD5_JFW
+
 echo ""; echo "RESULT: $P passed, $F failed"
 [ $F = 0 ]

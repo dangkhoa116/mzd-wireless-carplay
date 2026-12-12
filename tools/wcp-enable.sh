@@ -36,6 +36,8 @@
 #   sh wcp-enable.sh /tmp/mnt/sdb1 --yes --trials 3   # three trial boots
 #   sh wcp-enable.sh /tmp/mnt/sdb1 --yes --permanent  # no auto-expiry (see below)
 #   sh wcp-enable.sh /tmp/mnt/sdb1 --yes --force      # proceed even if gate != 1
+#   ... --keep-ssh / --no-ssh   SSH ports 22+24000 in jci-fw.sh (default: kept
+#                               if an earlier root had opened them; see below)
 #
 # --permanent removes the safety net. Only use it after a trial boot has proved
 # the HMI comes up in WCP mode.
@@ -61,6 +63,7 @@ DO_REBOOT=0
 FORCE=0
 TRIALS=1
 WANT_TRIALS=""
+SSH_OPT=auto
 for a in "$@"; do
     if [ -n "$WANT_TRIALS" ]; then
         TRIALS="$a"
@@ -73,6 +76,8 @@ for a in "$@"; do
         --force)  FORCE=1 ;;
         --trials) WANT_TRIALS=1 ;;
         --permanent) TRIALS=999999 ;;
+        --keep-ssh) SSH_OPT=1 ;;
+        --no-ssh)   SSH_OPT=0 ;;
         --help|-h) sed -n '2,41p' "$0" | sed 's/^#//; s/^ //'; exit 0 ;;
         -*) echo "unknown option: $a" >&2; exit 2 ;;
         *)  USB="$a" ;;
@@ -175,7 +180,8 @@ MD5_JFW=${WCP_TEST_MD5_JFW:-d667c2ab61b32516cae9d108d75a8791}
 MD5_AUTO=${WCP_TEST_MD5_AUTO:-90dd7122d11f6f2a279c306193a13810}
 
 snet_ok() { grep -q 'jci-fw.sh start WCP' "$1" 2>/dev/null; }
-jfw_ok()  { grep -q 'wcp_packets' "$1" 2>/dev/null && grep -q 'dport 5353' "$1" 2>/dev/null; }
+jfw_ok()  { grep -q 'wcp_packets' "$1" 2>/dev/null && grep -q 'dport 5353' "$1" 2>/dev/null && \
+            grep -q 'wcpset' "$1" 2>/dev/null; }
 auto_ok() { grep -q 'sm_WCP.conf' "$1" 2>/dev/null && grep -q 'get_board_type' "$1" 2>/dev/null; }
 md5of()   { md5sum "$1" 2>/dev/null | cut -d' ' -f1; }
 
@@ -202,6 +208,32 @@ for fl in "$DEVFLAG" "$TESTFLAG"; do
     [ -f "$fl" ] && FLAGS="$FLAGS $fl"
 done
 
+# SSH. A rooted unit often had its jci-fw.sh replaced by one that opens SSH
+# (22, 24000) but has no wireless-CarPlay part. Putting the stock file back
+# fixes CarPlay but would lock the owner out of SSH, so the stock file gets two
+# extra ACCEPT lines instead - CarPlay and SSH both work. Auto: only if the
+# current file, or an old copy saved by this kit or by the "usb-wcp-restore"
+# kit, opened port 22. --keep-ssh / --no-ssh override.
+SSH_MARK="mzd-wireless-carplay: SSH"
+SSH_ANCHOR='--dport 36000 -m state --state NEW,ESTABLISHED -j ACCEPT'
+has_ssh() { grep -Eq -e '-dports? +22([ ,]|$)' -e '-dports +[0-9,]*,22([ ,]|$)' "$1" 2>/dev/null; }
+WANT_SSH=0
+case "$SSH_OPT" in
+    1) WANT_SSH=1 ;;
+    0) WANT_SSH=0 ;;
+    *) for c in "$JFW" "$REPAIR/jci-fw.sh" /data_persist/wcp-restore-bak/*/jci/scripts/jci-fw.sh; do
+           [ -f "$c" ] && has_ssh "$c" && { WANT_SSH=1; break; }
+       done ;;
+esac
+# NEED_SSH: the (stock-to-be) jci-fw.sh will lack the SSH lines.
+NEED_SSH=0
+if [ "$WANT_SSH" = 1 ]; then
+    case " $BROKEN " in
+        *" $JFW "*) case " $UNFIXABLE " in *" $JFW "*) ;; *) NEED_SSH=1 ;; esac ;;
+        *) has_ssh "$JFW" || NEED_SSH=1 ;;
+    esac
+fi
+
 echo ""
 echo "WCP chain check (files the gate depends on):"
 while IFS='|' read -r t chk sname smd5 mode; do
@@ -218,6 +250,9 @@ for fl in "$DEVFLAG" "$TESTFLAG"; do
         *)         echo "  ok no $fl" ;;
     esac
 done
+if [ "$NEED_SSH" = 1 ]; then
+    echo "  .. SSH (22, 24000) was open before: will be added to the stock jci-fw.sh"
+fi
 if [ -n "$UNFIXABLE" ]; then
     echo "  !! no valid stock copy in $STOCKDIR/ for:$UNFIXABLE"
     echo "  !! The gate can still be installed, but wireless CarPlay will NOT"
@@ -256,7 +291,7 @@ fi
 echo "  2. sed reset_board yes->no in $SMW, verify 0 remain"
 echo "  3. install $GATE_SRC as $GBT"
 echo "  4. verify gate returns 2 with empty stdout ; arm $MARKER with $TRIALS trial boot(s)"
-if [ -n "$BROKEN$FLAGS" ]; then
+if [ -n "$BROKEN$FLAGS" ] || [ "$NEED_SSH" = 1 ]; then
     echo "  5. repair the WCP chain (old copies kept in $REPAIR, undone by wcp-rollback.sh):"
     for t in $BROKEN; do
         case " $UNFIXABLE " in
@@ -265,6 +300,7 @@ if [ -n "$BROKEN$FLAGS" ]; then
         esac
     done
     for fl in $FLAGS; do echo "     - remove $fl"; done
+    [ "$NEED_SSH" = 1 ] && echo "     - $JFW: add ACCEPT for SSH ports 22, 24000 (--no-ssh to skip)"
 fi
 echo "  then remount ro"
 if [ "$TRIALS" -ge 999999 ]; then
@@ -419,6 +455,29 @@ EOF
             REPAIR_FAIL=1
         fi
     done
+fi
+if [ "$NEED_SSH" = 1 ] && jfw_ok "$JFW" && ! has_ssh "$JFW"; then
+    if ! grep -q -e "$SSH_ANCHOR" "$JFW"; then
+        echo "!! $JFW: SSH line not added (unexpected layout) - CarPlay part is fine" >&2
+        REPAIR_FAIL=1
+    elif save_old "$JFW" jci-fw.sh; then
+        # Two plain --dport rules: xt_tcpudp is loaded by jci-fw.sh itself,
+        # xt_multiport may not be.
+        sed -i -e "/$SSH_ANCHOR/a\\
+    \$IPTABLES -A INPUT -p tcp --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT # $SSH_MARK\\
+    \$IPTABLES -A INPUT -p tcp --dport 24000 -m state --state NEW,ESTABLISHED -j ACCEPT # $SSH_MARK" "$JFW"
+        if jfw_ok "$JFW" && has_ssh "$JFW" && sh -n "$JFW" 2>/dev/null; then
+            echo "  SSH (22, 24000) kept open in $JFW"
+            REPAIRED=1
+        else
+            echo "!! adding SSH to $JFW failed - putting the previous one back" >&2
+            cp -p "$REPAIR/jci-fw.sh" "$JFW"
+            REPAIR_FAIL=1
+        fi
+    else
+        echo "!! could not save $JFW - SSH line not added" >&2
+        REPAIR_FAIL=1
+    fi
 fi
 sync
 mount -o remount,ro /

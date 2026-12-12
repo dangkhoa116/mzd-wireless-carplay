@@ -12,6 +12,14 @@
   replaced only by a stock copy you put in `stock/` on the USB, and only if its
   md5 is a known stock one (the kit ships no Mazda files). Old copies go to
   `/data_persist/wcp-mod/repair`, and `wcp-rollback.sh` puts them back.
+- New: SSH is kept when `jci-fw.sh` is repaired. A root that swapped in its own
+  `jci-fw.sh` (SSH on 22/24000/36000, no `wcp_packets` chain, no `wcpset`)
+  blocks every wireless-CarPlay port, so the phone joins the car's Wi-Fi but
+  CarPlay never starts (seen in a field log). The fix puts back the stock file
+  and adds two ACCEPT lines for ports 22 and 24000, so CarPlay and SSH both
+  work. Automatic only if the old file (or an old copy from this kit or the
+  "usb-wcp-restore" kit) opened port 22; `--keep-ssh` / `--no-ssh` override.
+  The `jci-fw.sh` check now also requires `wcpset`.
 
 - New: USB-autorun kit (`tools/autorun/`, built as
   `mzd-wireless-carplay-<version>-usb-autorun.zip`). For a head unit that is

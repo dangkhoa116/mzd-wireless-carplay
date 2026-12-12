@@ -8,7 +8,7 @@
   checks that `start_network.sh` still runs `jci-fw.sh start WCP`, `jci-fw.sh`
   still has the `wcp_packets` chain, `autostart` still launches `sm_WCP.conf`,
   and that `developer_mode_on_flag` / `testmode.conf` are absent. The dry run
-  and go.sh status show the result. Flags are removed; a broken file is
+  (go.sh option "dry-run") shows the result. Flags are removed; a broken file is
   replaced only by a stock copy you put in `stock/` on the USB, and only if its
   md5 is a known stock one (the kit ships no Mazda files). Old copies go to
   `/data_persist/wcp-mod/repair`, and `wcp-rollback.sh` puts them back.

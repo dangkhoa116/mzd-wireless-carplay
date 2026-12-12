@@ -102,5 +102,37 @@ chk "warning popup shown" "grep -q 'Thieu tep' /tmp/fake-dialog.log"
 chk "gate not installed" "! grep -q wcp-gate.sh $GBT"
 mv $USB/wcp-enable.sh.hidden $USB/wcp-enable.sh
 
+echo "== 11. chain broken by an earlier root + stock copy on USB -> repaired, rollback undoes it"
+SN=/jci/scripts/start_network.sh; DEV=/data/integration/developer_mode_on_flag
+cp $SN /tmp/good-snet
+printf '#!/bin/sh\n# rooted: no WCP firewall\n/usr/sbin/sshd\n' > $SN; cp $SN /tmp/bad-snet
+echo on > $DEV
+mkdir -p $USB/stock; cp /tmp/good-snet $USB/stock/start_network.sh
+export WCP_TEST_MD5_SNET=$(md5sum /tmp/good-snet | cut -d' ' -f1)
+out=$(sh $USB/wcp-enable.sh $USB 2>&1)
+chk "dry run reports the broken file" "echo \"\$out\" | grep -q '!! $SN'"
+chk "dry run reports the developer flag" "echo \"\$out\" | grep -q '!! $DEV exists'"
+chk "dry run changed nothing" "cmp -s $SN /tmp/bad-snet && [ -f $DEV ]"
+out=$(sh $USB/wcp-enable.sh $USB --yes 2>&1)
+chk "gate installed" "grep -q wcp-gate.sh $GBT"
+chk "start_network.sh is stock again" "cmp -s $SN /tmp/good-snet"
+chk "developer flag removed" "[ ! -f $DEV ]"
+chk "old copies kept" "cmp -s /data_persist/wcp-mod/repair/start_network.sh /tmp/bad-snet && [ -f /data_persist/wcp-mod/repair/developer_mode_on_flag ]"
+chk "healthy files left alone" "[ ! -f /data_persist/wcp-mod/repair/jci-fw.sh ]"
+chk "reports repaired" "echo \"\$out\" | grep -q 'WCP chain repaired'"
+sh $USB/wcp-rollback.sh --no-reboot >/dev/null 2>&1
+chk "rollback: start_network.sh put back byte-for-byte" "cmp -s $SN /tmp/bad-snet"
+chk "rollback: developer flag put back" "[ \"\$(cat $DEV)\" = on ]"
+chk "rollback: repair dir emptied" "[ -z \"\$(ls /data_persist/wcp-mod/repair)\" ]"
+
+echo "== 12. chain broken, stock copy has the wrong md5 -> left alone, loud warning"
+echo tampered >> $USB/stock/start_network.sh
+out=$(sh $USB/wcp-enable.sh $USB --yes 2>&1)
+chk "gate still installed" "grep -q wcp-gate.sh $GBT"
+chk "broken file NOT replaced" "cmp -s $SN /tmp/bad-snet"
+chk "warns not fully repaired" "echo \"\$out\" | grep -q 'NOT fully repaired'"
+sh $USB/wcp-rollback.sh --no-reboot >/dev/null 2>&1
+cp /tmp/good-snet $SN; rm -f $DEV; rm -rf $USB/stock; unset WCP_TEST_MD5_SNET
+
 echo ""; echo "RESULT: $P passed, $F failed"
 [ $F = 0 ]

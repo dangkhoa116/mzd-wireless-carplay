@@ -50,6 +50,12 @@ cat > $R/jci/sm/$f <<M
 </services>
 M
 done
+# synthetic, healthy WCP chain (the strings wcp-enable.sh checks for)
+mkdir -p $R/data/integration
+printf '#!/bin/sh\n# synthetic start_network.sh\n[ "$1" = UCP ] && /jci/scripts/jci-fw.sh start || /jci/scripts/jci-fw.sh start WCP\n' > $R/jci/scripts/start_network.sh
+printf '#!/bin/sh\n# synthetic jci-fw.sh\n# iptables -N wcp_packets ; -A wcp_packets -p udp --dport 5353 -j ACCEPT\n' > $R/jci/scripts/jci-fw.sh
+printf '#!/bin/sh\n# synthetic autostart\n$(/jci/scripts/get_board_type.sh) ; [ $? = 2 ] && echo sm_WCP.conf\n' > $R/usr/bin/autostart
+chmod 755 $R/jci/scripts/start_network.sh $R/jci/scripts/jci-fw.sh $R/usr/bin/autostart
 echo 'JCI_SW_VER="74.00.331 4A N"' > $R/jci/version.ini
 chmod 755 $R/bin/mount $R/sbin/reboot $R/jci/tools/jci-dialog $R/jci/scripts/get_board_type.sh
 cp -r $KIT/. $R/tmp/mnt/sda1/

@@ -143,6 +143,89 @@ else
     fi
 fi
 
+# --- preflight: the rest of the WCP chain (read-only) ----------------------
+# The gate only picks sm_WCP.conf. Wireless CarPlay also needs the stock files
+# and state that sm_WCP.conf relies on, and an earlier root / "SSH bring-back"
+# / tweak install may have changed them. Seen in the field: the gate installed
+# fine and the HMI offered "Wi-Fi: Apple CarPlay", but it never connected,
+# until those files were put back. What each one has to contain:
+#   start_network.sh  'jci-fw.sh start WCP'  (opens the CarPlay ports on wlan0)
+#   jci-fw.sh         the wcp_packets chain, incl. port 5353 (Bonjour)
+#   autostart         launches sm_WCP.conf when get_board_type says 2
+# and two flags that must NOT exist:
+#   /data/integration/developer_mode_on_flag  start_network.sh then starts
+#                                             httpd INSTEAD of the WCP firewall
+#   /data_persist/testmode.conf               autostart boots test mode, not
+#                                             sm_WCP.conf
+# A broken file is replaced only by a stock copy you put in stock/ on the USB,
+# and only if its md5 is a known stock one. The kit ships no Mazda files.
+SNET=/jci/scripts/start_network.sh
+JFW=/jci/scripts/jci-fw.sh
+AUTO=/usr/bin/autostart
+DEVFLAG=/data/integration/developer_mode_on_flag
+TESTFLAG=/data_persist/testmode.conf
+REPAIR=/data_persist/wcp-mod/repair     # what this step replaced or removed
+STOCKDIR="$HERE/stock"
+# Stock md5 (74.00.324 .. 74.00.333A). jci-fw.sh and autostart: see
+# docs/firmware.md. start_network.sh: from a field restore kit, not yet
+# compared against a firmware package by this project.
+# (WCP_TEST_MD5_* exist only for tests/fakecmu-tests.sh, which has no Mazda files.)
+MD5_SNET=${WCP_TEST_MD5_SNET:-1d2292d5d207f030c258f632228c4283}
+MD5_JFW=${WCP_TEST_MD5_JFW:-d667c2ab61b32516cae9d108d75a8791}
+MD5_AUTO=${WCP_TEST_MD5_AUTO:-90dd7122d11f6f2a279c306193a13810}
+
+snet_ok() { grep -q 'jci-fw.sh start WCP' "$1" 2>/dev/null; }
+jfw_ok()  { grep -q 'wcp_packets' "$1" 2>/dev/null && grep -q 'dport 5353' "$1" 2>/dev/null; }
+auto_ok() { grep -q 'sm_WCP.conf' "$1" 2>/dev/null && grep -q 'get_board_type' "$1" 2>/dev/null; }
+md5of()   { md5sum "$1" 2>/dev/null | cut -d' ' -f1; }
+
+# chain_files: one line per file: target|check|stock name|stock md5|mode
+chain_files() {
+    echo "$SNET|snet_ok|start_network.sh|$MD5_SNET|755"
+    echo "$JFW|jfw_ok|jci-fw.sh|$MD5_JFW|755"
+    echo "$AUTO|auto_ok|autostart|$MD5_AUTO|755"
+}
+BROKEN=""        # files that lost their WCP part
+UNFIXABLE=""     # ... and have no valid stock copy on the USB
+FLAGS=""         # flags present
+while IFS='|' read -r t chk sname smd5 mode; do
+    if [ ! -f "$t" ] || ! $chk "$t"; then
+        BROKEN="$BROKEN $t"
+        if [ "`md5of "$STOCKDIR/$sname"`" != "$smd5" ]; then
+            UNFIXABLE="$UNFIXABLE $t"
+        fi
+    fi
+done <<EOF
+`chain_files`
+EOF
+for fl in "$DEVFLAG" "$TESTFLAG"; do
+    [ -f "$fl" ] && FLAGS="$FLAGS $fl"
+done
+
+echo ""
+echo "WCP chain check (files the gate depends on):"
+while IFS='|' read -r t chk sname smd5 mode; do
+    case " $BROKEN " in
+        *" $t "*) echo "  !! $t: lost its WCP part (changed by an earlier mod)" ;;
+        *)        echo "  ok $t" ;;
+    esac
+done <<EOF
+`chain_files`
+EOF
+for fl in "$DEVFLAG" "$TESTFLAG"; do
+    case " $FLAGS " in
+        *" $fl "*) echo "  !! $fl exists - blocks wireless CarPlay" ;;
+        *)         echo "  ok no $fl" ;;
+    esac
+done
+if [ -n "$UNFIXABLE" ]; then
+    echo "  !! no valid stock copy in $STOCKDIR/ for:$UNFIXABLE"
+    echo "  !! The gate can still be installed, but wireless CarPlay will NOT"
+    echo "  !! connect until these are stock again. Put the stock file(s) in"
+    echo "  !! stock/ on the USB (start_network.sh, jci-fw.sh, autostart; md5 is"
+    echo "  !! checked) and run this again."
+fi
+
 # --- USB (for backup) ------------------------------------------------------
 # The CMU mounts sticks read-only; one remount,rw (of the stick only) first.
 usb_writable() {
@@ -172,7 +255,18 @@ else
 fi
 echo "  2. sed reset_board yes->no in $SMW, verify 0 remain"
 echo "  3. install $GATE_SRC as $GBT"
-echo "  4. verify gate returns 2 with empty stdout ; arm $MARKER with $TRIALS trial boot(s) ; remount ro"
+echo "  4. verify gate returns 2 with empty stdout ; arm $MARKER with $TRIALS trial boot(s)"
+if [ -n "$BROKEN$FLAGS" ]; then
+    echo "  5. repair the WCP chain (old copies kept in $REPAIR, undone by wcp-rollback.sh):"
+    for t in $BROKEN; do
+        case " $UNFIXABLE " in
+            *" $t "*) echo "     - $t: SKIPPED, no valid stock copy" ;;
+            *)        echo "     - $t <- stock/`basename "$t"` (md5 verified)" ;;
+        esac
+    done
+    for fl in $FLAGS; do echo "     - remove $fl"; done
+fi
+echo "  then remount ro"
 if [ "$TRIALS" -ge 999999 ]; then
     echo ""
     echo "  !! --permanent: the gate will NOT expire on its own. If the HMI does"
@@ -281,12 +375,62 @@ if [ "`cat "$MARKER" 2>/dev/null`" != "$TRIALS" ] || \
    [ "`sed -n 2p "$CACHE" 2>/dev/null`" != "$SAVED" ]; then
     revert_and_stop "could not write $MARKER / $CACHE"
 fi
+
+# --- 5. repair the rest of the WCP chain ------------------------------------
+# Each old file / flag is saved to $REPAIR first (the first copy is never
+# overwritten, as with the backups above); nothing is changed if that fails.
+# A failure here leaves the gate installed and is reported, not reverted:
+# the gate itself is fine, the chain just stays as it was.
+REPAIRED=0
+REPAIR_FAIL=0
+save_old() {     # save_old <path> <name in $REPAIR>
+    mkdir -p "$REPAIR" 2>/dev/null || return 1
+    [ -e "$REPAIR/$2" ] && return 0
+    cp -p "$1" "$REPAIR/$2" 2>/dev/null
+}
+if [ -n "$BROKEN$FLAGS" ]; then
+    while IFS='|' read -r t chk sname smd5 mode; do
+        case " $BROKEN " in *" $t "*) ;; *) continue ;; esac
+        case " $UNFIXABLE " in *" $t "*) echo "  skipped $t (no valid stock copy)"; continue ;; esac
+        if [ -f "$t" ]; then
+            save_old "$t" "$sname" || { echo "!! could not save old $t - left as is" >&2; REPAIR_FAIL=1; continue; }
+        else
+            # Remember that it did not exist, so rollback can remove it again.
+            mkdir -p "$REPAIR" && : > "$REPAIR/$sname.absent"
+        fi
+        if cp "$STOCKDIR/$sname" "$t" && chmod "$mode" "$t" && \
+           [ "`md5of "$t"`" = "$smd5" ]; then
+            echo "  restored stock $t"
+            REPAIRED=1
+        else
+            echo "!! restoring $t failed - putting the old one back" >&2
+            [ -f "$REPAIR/$sname" ] && cp -p "$REPAIR/$sname" "$t"
+            REPAIR_FAIL=1
+        fi
+    done <<EOF
+`chain_files`
+EOF
+    for fl in $FLAGS; do
+        if save_old "$fl" "`basename "$fl"`" && rm -f "$fl"; then
+            echo "  removed $fl (saved in $REPAIR)"
+            REPAIRED=1
+        else
+            echo "!! could not remove $fl" >&2
+            REPAIR_FAIL=1
+        fi
+    done
+fi
 sync
 mount -o remount,ro /
 
 echo ""
 echo "DONE. Gate returns 2 -> next boot launches sm_WCP.conf (wireless)."
 echo "Trial boots armed: $TRIALS  (marker: $MARKER)"
+[ "$REPAIRED" = 1 ] && echo "WCP chain repaired (old copies in $REPAIR)."
+if [ -n "$UNFIXABLE" ] || [ "$REPAIR_FAIL" = 1 ]; then
+    echo "!! WCP chain NOT fully repaired - wireless CarPlay may not connect."
+    echo "!! See the 'WCP chain check' above."
+fi
 if [ "$TRIALS" -ge 999999 ]; then
     echo "NO AUTO-EXPIRY - you asked for --permanent. Recovery needs a shell."
 else

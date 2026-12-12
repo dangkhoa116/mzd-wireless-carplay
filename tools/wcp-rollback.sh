@@ -103,6 +103,40 @@ else
     echo "no backup files found - marker removal is the rollback (sufficient)"
 fi
 
+# --- 3. Undo wcp-enable.sh's WCP-chain repair, if it made one ----------------
+# Puts back exactly what was there before (even if that was broken), so the
+# unit is as it was before the kit. None of it matters for a wired boot.
+REPAIR=/data_persist/wcp-mod/repair
+if [ -d "$REPAIR" ] && [ -n "`ls "$REPAIR" 2>/dev/null`" ]; then
+    echo "undoing WCP-chain repair from $REPAIR"
+    if mount -o remount,rw / 2>/dev/null; then
+        # /data may sit on the root filesystem, so the flags go back while rw.
+        for f in developer_mode_on_flag testmode.conf; do
+            case "$f" in
+                developer_mode_on_flag) dst=/data/integration/$f ;;
+                *)                      dst=/data_persist/$f ;;
+            esac
+            [ -f "$REPAIR/$f" ] && cp -p "$REPAIR/$f" "$dst" && rm -f "$REPAIR/$f" && \
+                echo "  put back $dst"
+        done
+        for f in start_network.sh jci-fw.sh autostart; do
+            case "$f" in
+                autostart) dst=/usr/bin/$f ;;
+                *)         dst=/jci/scripts/$f ;;
+            esac
+            if [ -f "$REPAIR/$f" ]; then
+                cp -p "$REPAIR/$f" "$dst" && rm -f "$REPAIR/$f" && echo "  put back $dst"
+            elif [ -f "$REPAIR/$f.absent" ]; then
+                rm -f "$dst" "$REPAIR/$f.absent" && echo "  removed $dst (was absent)"
+            fi
+        done
+        sync
+        mount -o remount,ro / 2>/dev/null
+    else
+        echo "!! remount,rw failed - repaired files left in place" >&2
+    fi
+fi
+
 if [ "$REBOOT" = 1 ]; then
     echo "rebooting..."
     sync
